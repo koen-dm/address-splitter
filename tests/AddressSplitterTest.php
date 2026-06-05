@@ -27,6 +27,99 @@ class AddressSplitterTest extends TestCase
     public function validAddressesProvider()
     {
         return array(
+            // Dutch streets containing year(s) – the last number is the house number
+            array(
+                'Laan 1940 1945 3',
+                array(
+                    'additionToAddress1' => '',
+                    'streetName'         => 'Laan 1940 1945',
+                    'houseNumber'        => '3',
+                    'houseNumberParts'   => array(
+                        'base' => '3',
+                        'extension' => ''
+                    ),
+                    'additionToAddress2' => ''
+                )
+            ),
+            array(
+                'Laan 1940-1945 3',
+                array(
+                    'additionToAddress1' => '',
+                    'streetName'         => 'Laan 1940-1945',
+                    'houseNumber'        => '3',
+                    'houseNumberParts'   => array(
+                        'base' => '3',
+                        'extension' => ''
+                    ),
+                    'additionToAddress2' => ''
+                )
+            ),
+            array(
+                'Plein 1944 12',
+                array(
+                    'additionToAddress1' => '',
+                    'streetName'         => 'Plein 1944',
+                    'houseNumber'        => '12',
+                    'houseNumberParts'   => array(
+                        'base' => '12',
+                        'extension' => ''
+                    ),
+                    'additionToAddress2' => ''
+                )
+            ),
+            // Dutch streets starting with an ordinal prefix (1e, 2e, 3de, ...)
+            array(
+                '1e dwarsstraat 2',
+                array(
+                    'additionToAddress1' => '',
+                    'streetName'         => '1e dwarsstraat',
+                    'houseNumber'        => '2',
+                    'houseNumberParts'   => array(
+                        'base' => '2',
+                        'extension' => ''
+                    ),
+                    'additionToAddress2' => ''
+                )
+            ),
+            array(
+                '2e Dwarsstraat 5',
+                array(
+                    'additionToAddress1' => '',
+                    'streetName'         => '2e Dwarsstraat',
+                    'houseNumber'        => '5',
+                    'houseNumberParts'   => array(
+                        'base' => '5',
+                        'extension' => ''
+                    ),
+                    'additionToAddress2' => ''
+                )
+            ),
+            array(
+                '1e Constantijn Huygensstraat 10',
+                array(
+                    'additionToAddress1' => '',
+                    'streetName'         => '1e Constantijn Huygensstraat',
+                    'houseNumber'        => '10',
+                    'houseNumberParts'   => array(
+                        'base' => '10',
+                        'extension' => ''
+                    ),
+                    'additionToAddress2' => ''
+                )
+            ),
+            array(
+                '3de Industrieweg 5',
+                array(
+                    'additionToAddress1' => '',
+                    'streetName'         => '3de Industrieweg',
+                    'houseNumber'        => '5',
+                    'houseNumberParts'   => array(
+                        'base' => '5',
+                        'extension' => ''
+                    ),
+                    'additionToAddress2' => ''
+                )
+            ),
             array(
                 '56, route de Genève',
                 array(

@@ -223,6 +223,9 @@ class AddressSplitter
                 #########################################################################
                 (?:(?P<A_Addition_to_address_1>.*?),\s*)? # Addition to address 1
                 (?: ' . $houseNumberPrefixes . ' \s*)?
+                # Do not treat a leading Dutch or French ordinal (e.g. "1e",
+                # "2de", "1ste", "1er") as a house number; it belongs to the street.
+                (?! \pN+ (?i: e | de | ste | er | ere ) \s )
                 (?P<A_House_number_match>
                      (?P<A_House_number_base>
                         \pN+(\s+\d+\/\d+)?
@@ -243,7 +246,17 @@ class AddressSplitter
                 #########################################################################
                 (?:(?P<B_Addition_to_address_1>.*?),\s*(?=.*[,\/]))? # Addition to address 1
                 (?!\s* ' . $houseNumberPrefixes . ')
-                (?P<B_Street_name>[^0-9# ]\s*\S(?:[^,#](?!\b\pN+\s))*?(?<!\s)) # Street name
+                (?P<B_Street_name>
+                    # Optional leading ordinal prefix, e.g. "1e ", "2de ", "1ste "
+                    (?: \pN+ (?i: e | de | ste | er | ere ) \s+ )?
+                    [^0-9# ]\s*\S(?:[^,#](?!\b\pN+\s))*?
+                    # Absorb internal number groups (e.g. years "1940 1945") that
+                    # are themselves followed by another number; the LAST number
+                    # stays the house number. The trailing guard keeps fractional
+                    # house numbers (such as seven and a half) intact.
+                    (?: \s+ \pN+ (?:[\-\/]\pN+)* (?=\s+\pN) (?!\s+\pN+\/\pN+\s*\Z) )*
+                    (?<!\s)
+                ) # Street name
             \s*[\/,]?\s*(?:\s ' . $houseNumberPrefixes . ')?\s*
                 (?P<B_House_number_match>
                      (?P<B_House_number_base>
